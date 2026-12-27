@@ -1,0 +1,132 @@
+@font-face { font-family: Display; src: url(fonts/funnel-display.woff2) format("woff2"); font-weight: 300 800; font-display: swap }
+@font-face { font-family: Display; src: url(fonts/funnel-display-ext.woff2) format("woff2"); font-weight: 300 800; font-display: swap; unicode-range: U+20B9 }
+@font-face { font-family: Text; src: url(fonts/funnel-sans.woff2) format("woff2"); font-weight: 300 800; font-display: swap }
+@font-face { font-family: Text; src: url(fonts/funnel-sans-ext.woff2) format("woff2"); font-weight: 300 800; font-display: swap; unicode-range: U+20B9 }
+@font-face { font-family: Mono; src: url(fonts/martian-mono.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap }
+/* One rule: the only colour on the page is --me, and it always means the reader. */
+:root { --ground: #e6eaec; --panel: #f8fafa; --ink: #0d1412; --soft: #4c5754; --line: #c0c8ca; --me: #23e07c; --gap: clamp(1.25rem, 5vw, 5.5rem); --bar: 60px }
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--bar) }
+html.ready { scroll-behavior: smooth }
+body { background: var(--ground); color: var(--ink); font: 400 1.125rem/1.55 Text, "Helvetica Neue", Arial, sans-serif }
+ul, ol { list-style: none; padding: 0 }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px } a:hover { text-decoration-thickness: 3px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.skip { position: absolute; left: -99rem; z-index: 9; background: var(--ink); color: #fff; padding: .75rem 1rem } .skip:focus { left: 1rem; top: 1rem }
+h1, h2, h3, .you, footer > p { font-family: Display, "Helvetica Neue", Arial, sans-serif; text-wrap: balance }
+b, strong { font-weight: 700 }
+pre, code, .part, table, .numbers, .gate { font-family: Mono, ui-monospace, Menlo, Consolas, monospace; font-stretch: 87.5% }
+
+.bar { position: sticky; top: 0; z-index: 5; height: var(--bar); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding: 0 var(--gap); background: var(--ground); border-bottom: 1px solid var(--line) }
+.name { font: 700 1.1875rem Display, sans-serif; text-decoration: none; justify-self: start }
+.now { white-space: nowrap; display: flex; align-items: center; gap: 1.1rem } .now strong:empty { display: none } .now b { display: inline-block; background: var(--me); padding: .15rem .6rem; font-weight: 600 }
+.out { display: flex; gap: 1.1rem; justify-self: end }
+
+/* The line you travel along. The green copy is cut off at the point you have reached. */
+main { position: relative }
+.rail { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.rail svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.rail path { fill: none; stroke: var(--line); stroke-width: 5 } .behind path { stroke: var(--me) }
+.dot { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--me); border: 4px solid var(--ink); visibility: hidden }
+.on .dot { visibility: visible } .on .stop { color: transparent }
+.start > *, .steps, .made, footer > * { position: relative }
+.lane { padding-right: clamp(4rem, 9vw, 9rem) }
+
+.start { padding: clamp(2rem, 7vh, 5rem) var(--gap) 3rem }
+h1 { font-weight: 800; font-size: clamp(3.25rem, 13.2vw, 13.5rem); line-height: .86; letter-spacing: -.045em }
+.stop { color: var(--me); font-weight: 800 }
+.start .lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); margin-top: clamp(2.5rem, 7vh, 4.5rem) }
+.intro { font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.4; text-wrap: pretty }
+.index { border-top: 2px solid var(--ink) }
+.index a { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); text-decoration: none; line-height: 1.35 }
+.index strong { font-weight: 650 } .index span { color: var(--soft) } .index a:hover { background: linear-gradient(var(--me), var(--me)) } .index a:hover span { color: var(--ink) }
+
+/* One project */
+.steps, .made { margin: 0 var(--gap) }
+/* Every project opens on a black screen of its own. It stays under the line, so the line shows on top of it. */
+.trip > header { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; min-height: min(calc(100vh - var(--bar)), 820px); padding: 4rem calc(var(--gap) + clamp(4rem, 9vw, 9rem)) 4rem var(--gap); background: var(--ink); color: #fff }
+.count { font-size: clamp(1.125rem, 1.6vw, 1.4375rem); font-weight: 600; margin-bottom: .9rem }
+h2 { font-weight: 800; font-size: clamp(2.5rem, 5.7vw, 6.25rem); line-height: .95; letter-spacing: -.035em }
+.what { font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.4; margin-top: 1.1rem; max-width: 34em; text-wrap: pretty }
+.you { font-size: clamp(1.75rem, 3.9vw, 3.5rem); font-weight: 600; line-height: 1.32; letter-spacing: -.02em; margin-top: 1.6rem }
+.you .me { font-weight: 600; padding: 0 .22em .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone }
+.me { background: var(--me); color: var(--ink) }
+.steps { display: grid; gap: clamp(5rem, 14vh, 8.5rem); padding: clamp(4.5rem, 13vh, 8rem) 0 }
+.step { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center }
+.step:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) } .step:nth-child(even) .scene { order: 2 }
+.say h3 { font-weight: 700; font-size: clamp(1.625rem, 2.7vw, 2.5rem); line-height: 1.08; letter-spacing: -.02em; margin-bottom: .8rem }
+.say p { max-width: 30em; text-wrap: pretty }
+.scene { background: var(--panel); border: 2px solid var(--ink); padding: 0 clamp(1rem, 2.4vw, 2.25rem) clamp(1.5rem, 2.8vw, 2.5rem) }
+.part { font-size: .8125rem; padding: .6rem 0; margin-bottom: clamp(1.25rem, 2.4vw, 2rem); border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+.scene .me, .mefill, .mestroke { transition: background-color .45s, fill .45s, stroke .45s }
+/* Until you arrive, your place is empty. */
+.on .step:not(.here) .scene .me { background: #dfe4e5 } .on .step:not(.here) .mefill { fill: var(--line) } .on .step:not(.here) .mestroke { stroke: var(--line) }
+.scene svg { display: block; width: 100%; height: auto; max-height: 340px } .mestroke { fill: none; stroke: var(--me); stroke-linecap: round; stroke-linejoin: round } .mefill { fill: var(--me) } .thin { fill: none; stroke: var(--ink) }
+
+.on .step:not(.here) .scene i[style*=left], .on .step:not(.here) .phone i { box-shadow: 0 0 0 4px var(--line) }
+
+/* What was built */
+.made { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: 1.75rem 0 clamp(4.5rem, 12vh, 7.5rem); border-top: 2px solid var(--ink) } .made.lane { padding-right: clamp(4rem, 9vw, 9rem) }
+.made h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .7rem }
+.made li { padding-left: 1.2rem; position: relative; text-wrap: pretty } .made li + li { margin-top: .4rem }
+.made li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--ink) }
+dl > div + div { margin-top: .6rem } dt { color: var(--soft); font-size: 1rem; line-height: 1.3 } dd { margin: 0; font-weight: 600; line-height: 1.4 }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 700 }
+
+/* What you are, on each black screen */
+.sign .numbers { font-size: clamp(.5625rem, .82vw, .8125rem); font-stretch: 75% }
+.sign { justify-self: center; width: min(100%, 24rem); color: var(--ink) } .sign svg { display: block; width: 100%; height: auto; max-height: 56vh }
+.ticket { background: radial-gradient(circle at 0 68%, var(--ink) 18px, transparent 19px), radial-gradient(circle at 100% 68%, var(--ink) 18px, transparent 19px), var(--me); padding: 1.75rem 2rem 1.5rem; display: grid; rotate: -4deg } .ticket span { font-size: 1.375rem; font-weight: 600; order: 1; border-top: 3px dashed var(--ink); padding-top: 1.1rem; margin-top: 1.4rem } .ticket b, .coin b, .fifty { font: 800 clamp(5rem, 9vw, 8.5rem)/.95 Display, sans-serif; letter-spacing: -.05em }
+.todo { background: var(--me); display: flex; align-items: center; gap: 1.25rem; padding: 2.25rem 1.75rem } .todo i { flex: none; width: 54px; height: 54px; border: 5px solid var(--ink) } .todo b { font: 750 clamp(1.75rem, 3vw, 2.75rem)/1.05 Display, sans-serif; letter-spacing: -.02em }
+.giant { display: grid; justify-content: center } .giant .cell { gap: 20px; padding: 28px } .giant .cell i { width: clamp(56px, 6.4vw, 92px); height: clamp(56px, 6.4vw, 92px) } .giant .cell.me i:not(.up) { box-shadow: inset 0 0 0 4px var(--ink) }
+.coin { width: min(100%, 21rem); margin: auto; aspect-ratio: 1; border-radius: 50%; background: var(--me); box-shadow: inset 0 0 0 14px var(--me), inset 0 0 0 18px var(--ink); display: grid; place-content: center; justify-items: center } .coin span { font: 700 1.75rem/1 Display, sans-serif }
+.fifty { background: var(--me); font-size: clamp(9rem, 19vw, 18rem); line-height: .8; padding: .1em .06em .17em; text-align: center }
+.speck { aspect-ratio: 1; background: url(img/bird.jpg) 0 0 / 1000% 800%; image-rendering: pixelated; box-shadow: 0 0 0 8px var(--me) }
+
+/* Things you turn into */
+pre { font-size: clamp(.875rem, 1.25vw, 1.0625rem); line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere } em { font-style: normal; color: var(--soft) } s { text-decoration-thickness: 2px }
+pre .me { font-weight: 500; display: inline-block; padding: 0 .5em }
+.scroll { overflow-x: auto } table { width: 100%; border-collapse: collapse; font-size: clamp(.8125rem, 1.05vw, .9375rem) } th { font-weight: 400; color: var(--soft) }
+th, td { text-align: left; padding: .7rem .7rem; border-bottom: 1px solid var(--line); white-space: nowrap } tr.me td { font-weight: 600 }
+.gate { display: grid; gap: .9rem; justify-items: start; font-size: clamp(.875rem, 1.2vw, 1rem) } .gate .me { font-size: clamp(1.25rem, 2.6vw, 2.125rem); padding: .3em .5em } .ok { border-left: 8px solid var(--ink); padding-left: .7rem }
+.mail { border: 1px solid var(--line); background: #fff; padding: 1rem 1rem .25rem } .mail p { margin-bottom: .6rem }
+.phone { width: min(230px, 70%); margin: 0 auto calc(clamp(1.5rem, 2.8vw, 2.5rem) * -1); border: 7px solid var(--ink); border-bottom: 0; border-radius: 26px 26px 0 0; overflow: hidden } .phone img { display: block; width: 100%; height: auto; aspect-ratio: 540 / 760; object-fit: cover; object-position: top } .phone { position: relative } .phone i { position: absolute; left: 2.5%; right: 2.5%; top: 47%; height: 16.5%; box-shadow: 0 0 0 4px var(--me); border-radius: 4px }
+.grow > b:not(.me) { font: 650 clamp(1.25rem, 2.2vw, 1.875rem)/1.2 Display, sans-serif; border: 2px solid var(--ink); padding: .35em .55em } .small { gap: .8rem .6rem } .grow.small .me { font-size: clamp(1.5rem, 2.6vw, 2.25rem) }
+.batch, .twice { display: grid; gap: .6rem; justify-items: start } .batch > *, .twice > .me, .versus .me, .versus s { font-size: clamp(1.125rem, 1.9vw, 1.5rem); padding: .4em .7em; border: 2px solid var(--ink); font-weight: 600; line-height: 1.25 } .batch span { border-color: var(--line); color: var(--soft); font-weight: 400 }
+.arrow { width: 3px; height: 34px; background: var(--ink); position: relative; margin: .2rem 1.5rem .5rem } .arrow::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 12px; height: 12px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: translateX(-50%) rotate(45deg) }
+.versus { display: grid; gap: 1.1rem } .versus p { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem } .versus s { border-color: var(--line); color: var(--soft); font-weight: 400 } .versus span { color: var(--soft) }
+.paper { font: 500 clamp(1.625rem, 3.4vw, 3rem)/1.35 Display, sans-serif; letter-spacing: -.01em } .paper .me { padding: 0 .18em; font-weight: 500 }
+.cells { display: inline-flex; gap: .8rem } .cell { display: grid; grid-template: repeat(3, 1fr) / 1fr 1fr; grid-auto-flow: column; gap: 5px; padding: 5px } .cell i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line) } .cell .up { background: var(--ink); box-shadow: none } .cell.me i:not(.up) { box-shadow: inset 0 0 0 1.5px var(--ink) }
+.big .cell { gap: 10px; padding: 14px } .big i { width: 28px; height: 28px } .shrink { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem } .shrink .arrow { rotate: -90deg; margin: 0 1.2rem }
+.sheet { display: flex; flex-wrap: wrap; gap: 1.5rem 1.9rem }
+.wave { display: flex; align-items: center; gap: clamp(3px, .6vw, 8px); height: 150px } .wave i { flex: 1; background: var(--ink) } .wave .me { background: var(--me) }
+.ask p:first-child { font: 800 clamp(2.5rem, 6vw, 5rem)/1.1 Display, sans-serif; letter-spacing: -.03em } .ask .me { padding: 0 .15em; font-weight: 800 } .ask p + p { font-size: 1.375rem; margin-top: .8rem }
+.hop { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem } .hop > span { border: 2px solid var(--ink); padding: 1.1rem .8rem; font-weight: 600; background: #fff } .hop .me { justify-self: end; font-size: clamp(1.25rem, 2.2vw, 1.875rem); padding: .3em .55em; position: relative } .hop.back .me { justify-self: start }
+.checks li { padding: .6rem 0 .6rem 2.1rem; border-bottom: 1px solid var(--line); position: relative } .checks li:last-child { border: 0 } .checks li::before { content: ""; position: absolute; left: .4rem; top: .85rem; width: 8px; height: 15px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(42deg) }
+.numbers { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; font-size: clamp(.625rem, .95vw, .8125rem); text-align: center } .numbers b { font-weight: 500; padding: .5em 0 } .numbers.wide { grid-template-columns: repeat(6, 1fr) }
+.grow { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem } .grow .me { font: 800 clamp(2.25rem, 5.6vw, 5rem)/1 Display, sans-serif; letter-spacing: -.03em; padding: .12em .2em .16em } .grow .arrow { rotate: -90deg; margin: 0 1rem } .small .arrow { margin: 0 .5rem }
+.odds { display: grid; gap: 1.1rem } .odds p { display: grid; grid-template-columns: 3.2rem 1fr 4.2rem; align-items: center; gap: .6rem; font-size: 1.1875rem } .odds i { height: 44px; background: var(--ink) } .odds .me { background: var(--me) } .odds b { text-align: right }
+.lock { display: grid; justify-items: start; gap: .3rem } .lock b { font: 800 clamp(2.5rem, 5vw, 4.25rem)/1 Display, sans-serif; padding: .1em .2em .14em } .lock code { font-size: clamp(.875rem, 1.35vw, 1.125rem); line-height: 1.6; padding: .5em .7em; overflow-wrap: anywhere; border: 2px solid var(--ink) } .sum { gap: .5rem } .sum span { font-size: 1.5rem; line-height: 1; padding-left: .8rem }
+.photo { position: relative } .photo img { display: block; width: 100%; height: auto } .photo i { position: absolute; box-shadow: 0 0 0 4px var(--me) }
+
+footer { padding: clamp(7rem, 22vh, 13rem) var(--gap) clamp(4rem, 14vh, 8rem) }
+footer > p { font-weight: 800; font-size: clamp(2.75rem, 9vw, 9rem); line-height: .92; letter-spacing: -.04em }
+footer .lane { margin-top: 2rem; font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.4 }
+
+@media (max-width: 1180px) {
+  body { padding-bottom: 54px }
+  .bar { grid-template-columns: 1fr auto } .now { position: fixed; z-index: 6; inset: auto 0 0; padding: .7rem 1.25rem; background: var(--ink); color: #fff; border-top: 1px solid #55605d } .now b { color: var(--ink) }
+}
+@media (max-width: 860px) {
+  :root { --bar: 52px }
+  .start, footer { padding-left: 3.25rem } .lane, .made.lane { padding-right: 0 } .steps, .made { margin-left: 3.25rem }
+  .trip > header { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 3.5rem var(--gap) 3.5rem 3.25rem } .sign { justify-self: start; width: min(100%, 17rem) } .sign svg { max-height: 240px } .coin { width: 13rem; margin: 0 } .giant { justify-content: start } .giant .cell { gap: 14px; padding: 20px } .fifty { font-size: 9rem }
+  h1 { font-size: 19vw } h2 { overflow-wrap: break-word; font-size: clamp(2.25rem, 10.5vw, 4.5rem) }
+  .start .lane, .made { grid-template-columns: minmax(0, 1fr) }
+  .step, .step:nth-child(even) { grid-template-columns: minmax(0, 1fr) } .step:nth-child(even) .scene { order: 0 } .step { gap: 1.4rem }
+  .scene { margin-left: -2.75rem }
+  .dot { width: 20px; height: 20px; margin: -10px; border-width: 3px }
+}
+@media (max-width: 480px) { body { padding-bottom: 82px } .now { display: block; padding: .5rem 1.25rem .65rem } .now strong { display: block; margin-bottom: .15rem } .scene { padding-left: .875rem; padding-right: .875rem } table { font-size: .75rem; font-stretch: 75% } th, td { padding: .6rem .3rem } .mail { padding: .75rem .6rem .25rem } .out { gap: .8rem; font-size: 1.0625rem } .index a { grid-template-columns: 1fr; gap: 0 } .hop { gap: .4rem } .hop > span { padding: .8rem .5rem; font-size: 1rem } .shrink .arrow, .grow .arrow { margin: 0 .6rem } .numbers { font-size: .5625rem } }
+@media (max-width: 350px) { .now { font-size: .9375rem } h2 { font-size: 2rem } .you { font-size: 1.5rem } }
+@media (prefers-reduced-motion: reduce) { html.ready { scroll-behavior: auto } .scene * { transition: none !important } }
